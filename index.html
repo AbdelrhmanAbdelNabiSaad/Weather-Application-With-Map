@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Styling CSs In Project -->
+    <link rel="stylesheet" href="./css/style.css">
+    <!-- Using Google Fonts ==>> Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <title>Weather | Dashboard</title>
+</head>
+<body class="">
+    <!-- Start Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="logo">
+                <!-- Logo Weather Forecast -->
+                <img src="./img/weather-logo.png" alt="Weathre Forecast" />
+            </div>
+            <nav class="list-menu">
+                <ul>
+                    <li><a href="#" class="active"><i class="fa-solid fa-border-all"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="fa-solid fa-location-dot"></i> Map</a></li>
+                    <li><a href="#"><i class="fa-solid fa-gear"></i> Setting</a></li>
+                </ul>
+            </nav>
+            <div class="form">
+                <div class="search">
+                                    <input type="Search" name="Search" id="inputSearch" class="input" placeholder="Search Cairo, Egypt..." />
+                </div>
+                <div class="change-dark-light">
+                    <label>
+                        <input type="checkbox" name="#" id="#" class="toggle-checkbox">
+                        <div class="toggle-switch"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- End Header -->
+    <!-- Start Application Container -->
+    <div class="app-container">
+        <!-- Start Sidebar -->
+         <div class="sidebar">
+            <div class="icon-logo">
+                <i class="fa-solid fa-wind"></i>
+            </div>
+            <nav class="side-nav">
+                <a href="#" class="active"><i class="fa-solid fa-border-all"></i></a>
+                <a href="#"><i class="fa-solid fa-map-location-dot"></i></a>
+                <a href="#"><i class="fa-solid fa-calendar-days"></i></a>
+                <a href="#"><i class="fa-solid fa-gear"></i></a>
+            </nav>
+            <div class="logout"><i class="fa-solid fa-right-from-bracket"></i></div>
+         </div>
+        <!-- End Sidebar -->
+         <!-- Start Main Content -->
+        <div class="main-content">
+            <!-- Start Hero -->
+            <div class="hero">
+                <div class="weather-main-card">
+                    <h1 class="city-name" id="city-name">CARIO, EGYPT</h1>
+                    <div class="current-weather">
+                        <div class="temp-wrapper">
+                            <h2 class="temp" id="temp">27°C</h2>
+                            <p id="weather-desc" class="weather-desc">Sunny</p>
+                            <div class="temp-humidity-wind">
+                                <p>Humidity: <span id="humidity" class="humidity">45%</span></p>
+                                <p>Wind: <span id="wind" class="wind">15 km/h NW</span></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info">
+                        <div class="icon-logo">
+                            <i class="fa-solid fa-wind"></i>
+                        </div>
+                        <div class="text">
+                            <span>Senus</span><i class="fa-solid fa-angle-right"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-card">
+                    <div class="map" id="map"></div>
+                    <div class="info">
+                        <div class="content">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div class="text">
+                                <h5>Cairo, Egypt</h5>
+                                <p class="coords">30°02' N, 31°14' E</p>
+                            </div>
+                        </div>
+                        <div class="details">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Hero -->
+            <!-- Start Forecast ==>> 7 Days == Weeaks -->
+            <div class="forecast">
+                <div class="forecast-header">
+                    <h2>7-Day Forecast</h2>
+                    <a href="#">See all <i class="fa-solid fa-angle-right"></i></a>
+                </div>
+                <div class="forecast-container" id="forecast-container">
+                    <div class="forecast-card">
+                        <h4 class="dayName" id="dayName">Sun</h4>
+                        <i class="fa-solid fa-cloud-sun"></i>
+                        <p><strong>20° / <span class="">20°</span></strong></p>
+                        <p class="weather-desc">Clear Sky</p>
+                    </div>
+                    <div class="forecast-card">
+                        <h4 class="dayName" id="dayName">Sun</h4>
+                        <i class="fa-solid fa-cloud-sun"></i>
+                        <p><strong>20° / <span class="">20°</span></strong></p>
+                        <p class="weather-desc">Clear Sky</p>
+                    </div>
+                    <div class="forecast-card">
+                        <h4 class="dayName" id="dayName">Sun</h4>
+                        <i class="fa-solid fa-cloud-sun"></i>
+                        <p><strong>20° / <span class="">20°</span></strong></p>
+                        <p class="weather-desc">Clear Sky</p>
+                    </div>
+                    <div class="forecast-card">
+                        <h4 class="dayName" id="dayName">Sun</h4>
+                        <i class="fa-solid fa-cloud-sun"></i>
+                        <p><strong>20° / <span class="">20°</span></strong></p>
+                        <p class="weather-desc">Clear Sky</p>
+                    </div>
+                    <div class="forecast-card">
+                        <h4 class="dayName" id="dayName">Sun</h4>
+                        <i class="fa-solid fa-cloud-sun"></i>
+                        <p><strong>20° / <span class="">20°</span></strong></p>
+                        <p class="weather-desc">Clear Sky</p>
+                    </div>
+                    <div class="forecast-card">
+                        <h4 class="dayName" id="dayName">Sun</h4>
+                        <i class="fa-solid fa-cloud-sun"></i>
+                        <p><strong>20° / <span class="">20°</span></strong></p>
+                        <p class="weather-desc">Clear Sky</p>
+                    </div>
+                    <div class="forecast-card">
+                        <h4 class="dayName" id="dayName">Sun</h4>
+                        <i class="fa-solid fa-cloud-sun"></i>
+                        <p><strong>20° / <span class="">20°</span></strong></p>
+                        <p class="weather-desc">Clear Sky</p>
+                    </div>
+                </div>
+            </div>
+            <!-- End Forecast ==>> 7 Days == Weeaks -->
+            <!-- End Main Content -->
+        </div>
+    </div>
+    <!-- End Application Container -->
+     <script src="./js/index.js"></script>
+     <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</body>
+</html>

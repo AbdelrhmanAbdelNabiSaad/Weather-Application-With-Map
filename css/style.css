@@ -1,0 +1,385 @@
+/* Start Variable Root ==>> Content Color Light Mode */
+:root {
+  --bg-gradient: linear-gradient(135deg, #e0eafc, #cfdef3);
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --text-primary: #1a1a1a;
+  --text-secondary: #666;
+  --accent-color: #4facfe;
+  --border-glass: rgba(255, 255, 255, 0.3);
+  --card-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+}
+/* End Variable Root ==>> Content Color Light Mode */
+/* Start Vaiable ===>> Content Color Dark Mode */
+.dark-mode {
+  --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  --glass-bg: rgba(20, 25, 30, 0.8);
+  --text-primary: #ffffff;
+  --text-secondary: #aaa;
+  --border-glass: rgba(255, 255, 255, 0.1);
+  --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+/* End Vaiable ===>> Content Color Dark Mode */
+/* Start Global Rules */
+* {
+    padding: 0;
+    margin: 0;
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+body {
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    transition: all 0.5s ease;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+}
+@media(max-width: 1200px) {
+    body {
+        min-height: 100%;
+    }
+}
+.hidden {
+    display: none !important;
+}
+/* End Global Rules */
+/* Start Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--glass-bg);
+    height: 70px;
+    z-index: 999;
+    border-bottom: 2px solid var(--border-glass);
+}
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.header .container .logo {
+    display: flex;
+    align-items: center;
+    height: 70px;
+}
+.header .container .logo img {
+    width: 100px;
+}
+.header .container nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+@media(max-width: 767px) {
+    .header .container nav ul {
+        display: none;
+    }
+}
+.header .container nav ul li a {
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 20px;
+    position: relative;
+    overflow: hidden;
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+}
+.header .container nav ul li a::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: var(--accent-color);
+    bottom: 0;
+    transition: 0.5s;
+}
+.header .container nav ul li a:hover::before,
+.header .container nav ul li a.active::before {
+    width: 100%;
+    left: 0;
+} 
+.header .container nav ul li a.active,
+.header .container nav ul li a:hover {
+    color: var(--accent-color);
+    font-weight: bold;
+}
+.header .container nav ul li a i {
+    color: var(--text-secondary);
+}
+.header .container nav ul li a.active i,
+.header .container nav ul li a:hover i {
+    color: var(--accent-color);
+}
+.header .container .form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.header .container .form input[type='search'] {
+    background-color: transparent;
+    border: 1px solid var(--accent-color);
+    outline: none;
+    padding: 12px 15px;
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-size: 16px;
+}
+@media(max-width: 767px) {
+    .header .container .form input[type='search'] {
+        width: 100%;
+    }
+}
+.header .container .form .change-dark-light {
+    position: relative;
+}
+.header .container .form .change-dark-light label .toggle-checkbox {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    display: none;
+}
+.header .container .form .change-dark-light label .toggle-switch {
+    position: relative;
+    background-color: white;
+    width: 78px;
+    height: 32px;
+    border-radius: 16px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+.header .container .form .change-dark-light label .toggle-switch::before {
+    font-family: var(--fa-style-family-classic);
+    content: '\f185';
+    font-weight: 900;
+    background-color: var(--text-secondary);
+    width: 24px;
+    height: 24px;
+    position: absolute;
+    border-radius: 50%;
+    top: 4px;
+    left: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    transition: 0.3s;
+}
+.header .container .form .change-dark-light label .toggle-checkbox:checked + .toggle-switch {
+    background-color: var(--accent-color);
+}
+.header .container .form .change-dark-light .toggle-checkbox:checked + .toggle-switch::before {
+    content: '\f186';
+    left: 50px;
+    background-color: white;
+    color: black;
+}
+.header .container .toggle-menu i {
+    font-size: 25px;
+    color: var(--text-primary);
+}
+/* End Header */
+/* Start Application Container */
+.app-container {
+    width: 100%;
+    height: calc(100vh - 70px);
+    overflow: hidden;
+    display: flex;
+    margin-top: 70px;
+}
+@media(max-width: 1200px) {
+    .app-container {
+        height: 100%;
+    }
+}
+/* Start Sidebar */
+.app-container .sidebar {
+    padding: 20px 0;
+    width: 80px;
+    border-right: 2px solid var(--border-glass);
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    background-color: var(--glass-bg);
+    text-align: center;
+}
+@media(max-width: 991px) {
+    .app-container .sidebar {
+        display: none;
+    }
+}
+.app-container .sidebar .logo img {
+    width: 100px;
+}
+.app-container .sidebar .side-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.app-container .sidebar .side-nav a {
+    font-size: 22px;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+    width: 60%;
+    height: 40px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.app-container .sidebar .side-nav a.active,
+.app-container .sidebar .side-nav a:hover {
+    background-color: rgba(79, 172, 254, 0.438);
+    color: var(--accent-color);
+    border-radius: 5px;
+}
+/* End Sidebar */
+/* Start Main Content */
+.app-container .main-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+/* Start Hero */
+.app-container .main-content .hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+    gap: 20px;
+    width: 100%;
+    padding: 30px;
+}
+@media(max-width: 767px) {
+    .app-container .main-content .hero {
+        grid-template-columns: minmax(100%, 1fr);
+    }
+}
+.app-container .main-content .hero .weather-main-card,
+.app-container .main-content .hero .map-card {
+    background-color: var(--glass-bg);
+    border: 1px solid var(--border-glass);
+    border-radius: 24px;
+    /* padding: 20px; */
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+}
+.app-container .main-content .hero .weather-main-card {
+    padding: 20px;
+}
+.app-container .main-content .hero .weather-main-card h1 {
+    color: var(--text-primary);
+    margin: 0;
+}
+.app-container .main-content .hero .weather-main-card h2.temp {
+    font-size: 100px;
+}
+@media(max-width: 767px) {
+    .app-container .main-content .hero .weather-main-card h2.temp {
+        font-size: 50px;
+    }
+}
+.app-container .main-content .hero .weather-main-card .weather-desc,
+.app-container .main-content .hero .weather-main-card .temp-humidity-wind p {
+    color: var(--text-secondary);
+    font-size: 17px;
+}
+.app-container .main-content .hero .weather-main-card .temp-humidity-wind p span {
+    color: var(--text-primary);
+    font-weight: bold;
+}
+.app-container .main-content .hero .weather-main-card .temp-humidity-wind {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+.app-container .main-content .hero .weather-main-card .info,
+.app-container .main-content .hero .map-card .info {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 10px 20px;
+    background-color: var(--border-glass);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.app-container .main-content .hero .weather-main-card .info i,
+.app-container .main-content .hero .map-card .info i {
+    color: var(--text-secondary);
+    font-size: 20px;
+}
+.app-container .main-content .hero .weather-main-card .info .text,
+.app-container .main-content .hero .map-card .info .content {
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    grid-gap: 10px;
+}
+.app-container .main-content .hero .map-card .info .content h5 {
+    color: var(--text-primary);
+}
+.app-container .main-content .hero .map-card .map {
+    height: calc(100% - 50px);
+}
+/* End Hero */
+/* Start ForeCast */
+.app-container .main-content .forecast {
+    padding: 30px;
+}
+.app-container .main-content .forecast .forecast-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.app-container .main-content .forecast .forecast-header h2 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 30px;
+}
+.app-container .main-content .forecast .forecast-header a {
+    color: var(--accent-color);
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+}
+.app-container .main-content .forecast .forecast-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    margin-top: 30px;
+    grid-gap: 10px;
+}
+.app-container .main-content .forecast .forecast-container .forecast-card {
+    padding: 15px;
+    text-align: center;
+    background-color: var(--glass-bg);
+    border: 1px solid var(--border-glass);
+    border-radius: 10px;
+}
+.app-container .main-content .forecast .forecast-container .forecast-card h3 {
+    margin: 0;
+}
+.app-container .main-content .forecast .forecast-container .forecast-card i {
+    font-size: 25px;
+    margin: 15px 0;
+    color: var(--accent-color);
+}
+.app-container .main-content .forecast .forecast-container .forecast-card .weather-desc {
+    color: var(--text-secondary);
+    margin-top: 15px;
+}
+/* End ForeCast */
+/* End Main Content */
+/* End Application Container */
